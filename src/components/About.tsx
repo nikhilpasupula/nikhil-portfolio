@@ -21,7 +21,7 @@ export function About() {
                     src={PHOTO_CANDIDATES[photoIndex]}
                     alt={PROFILE.name}
                     onError={() => setPhotoIndex((i) => i + 1)}
-                    className="w-full h-full object-cover object-center"
+                    className="w-full h-full object-cover object-[50%_18%]"
                   />
                 ) : (
                   <div className="flex flex-col items-center text-center px-6 py-8">
