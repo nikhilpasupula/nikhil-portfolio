@@ -68,16 +68,16 @@ export const PROFILE = {
     { text: 'return betterEveryDay;', color: 'text-emerald-300' },
   ],
   about: {
-    heading: 'Curiosity turned into engineering real-world systems.',
+    heading: 'Curiosity became my starting point.',
     paragraphs: [
-      "I'm a Computer Science (AI & ML) undergraduate at the Institute of Aeronautical Engineering, Hyderabad (CGPA: 8.95), driven by building systems that bridge machine learning research and production software.",
-      'From training Transformer architectures on physiological signals to architecting serverless AWS Bedrock workflows and full-stack campus portals serving 900+ students, I focus on measurable accuracy, clean architecture, and reliable execution.',
-      'Not just prototypes — engineered to run, tested with rigor, and built to solve real problems.',
+      "I'm a B.Tech CSE (AI & ML) student at IARE, Hyderabad (CGPA: 8.95) who loves turning ideas into working systems.",
+      'From training deep learning models to building serverless AWS apps and full-stack portals, I enjoy learning by building real things.',
+      'Not perfect — just keeping it simple, clean, and improving with every build.',
     ],
     stats: [
-      { value: '8.95', label: 'B.Tech CGPA (AI & ML)' },
-      { value: '3', label: 'Industry Internships' },
-      { value: '98.9%', label: 'BioVid Transformer Acc.' },
+      { value: '8.95', label: 'B.Tech CGPA' },
+      { value: '3', label: 'Internships' },
+      { value: '98.9%', label: 'BioVid Accuracy' },
     ],
   },
   education: [

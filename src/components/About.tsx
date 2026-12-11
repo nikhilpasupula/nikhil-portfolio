@@ -11,32 +11,38 @@ export function About() {
   return (
     <section id="about" className="py-20 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Profile Visual / Photo Card (supports profile.jpg / .jpeg / .png / .webp) */}
-          <div className="lg:col-span-5">
-            <div className="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
-              <div className="aspect-[4/4.3] rounded-2xl bg-gradient-to-br from-teal-500/20 via-slate-900 to-indigo-500/25 border border-white/10 flex flex-col items-center justify-center relative overflow-hidden">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Circular Profile Photo with Soft Backlight Glow (matching friend's About UI) */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative group">
+              {/* Backlight brightness halo */}
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-full bg-gradient-to-tr from-teal-400/45 via-cyan-300/25 to-indigo-500/35 blur-3xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-teal-300/40 via-white/15 to-indigo-400/40 blur-md opacity-70 pointer-events-none"
+              />
+
+              {/* Circular portrait frame */}
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-2 border-white/25 shadow-[0_0_60px_rgba(45,212,191,0.22)] bg-slate-900 flex items-center justify-center">
                 {showPhoto ? (
                   <img
                     src={PHOTO_CANDIDATES[photoIndex]}
                     alt={PROFILE.name}
                     onError={() => setPhotoIndex((i) => i + 1)}
-                    className="w-full h-full object-cover object-[50%_18%]"
+                    className="w-full h-full object-cover object-[50%_18%] brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex flex-col items-center text-center px-6 py-8">
-                    <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-gradient-to-br from-teal-400/25 via-cyan-500/15 to-indigo-500/30 border border-teal-400/35 flex items-center justify-center shadow-2xl shadow-teal-500/10 mb-5">
-                      <span className="font-mono text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-teal-300 to-indigo-300 bg-clip-text text-transparent">
-                        NP
-                      </span>
-                    </div>
-                    <p className="text-lg font-semibold text-white">{PROFILE.name}</p>
-                    <p className="text-xs font-mono text-teal-300 mt-1">
-                      B.Tech CSE (AI &amp; ML) · IARE
-                    </p>
-                    <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-3 py-1 text-xs text-slate-300">
+                  <div className="flex flex-col items-center text-center px-6">
+                    <span className="font-mono text-5xl font-bold bg-gradient-to-r from-teal-300 to-indigo-300 bg-clip-text text-transparent">
+                      NP
+                    </span>
+                    <p className="text-sm font-semibold text-white mt-2">{PROFILE.name}</p>
+                    <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-300">
                       <GraduationCap className="w-3.5 h-3.5 text-teal-400" />
-                      <span>CGPA 8.95 · Hyderabad</span>
+                      <span>CGPA 8.95 · IARE</span>
                     </div>
                   </div>
                 )}
@@ -44,7 +50,7 @@ export function About() {
             </div>
           </div>
 
-          {/* Narrative */}
+          {/* Simple, Concise Narrative */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-teal-400 flex items-center gap-2">
@@ -56,14 +62,14 @@ export function About() {
               </h2>
             </div>
 
-            <div className="space-y-4 text-slate-300 text-base sm:text-lg leading-relaxed">
+            <div className="space-y-3.5 text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl">
               {PROFILE.about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
             {/* Key Metrics */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-2">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 pt-2 max-w-xl">
               {PROFILE.about.stats.map((stat) => (
                 <div
                   key={stat.label}

@@ -47,7 +47,7 @@ export function Projects() {
               Things I&apos;ve built
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-white leading-tight">
-              A few systems I&apos;ve built — from deep learning transformers to cloud-native apps.
+              A few things I&apos;ve built — from AI models to cloud &amp; full-stack apps.
             </h2>
           </div>
 
@@ -90,26 +90,33 @@ export function Projects() {
           {filtered.map((project) => (
             <article
               key={project.id}
-              className="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+              className="group relative glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-5 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-teal-400/40 hover:shadow-[0_24px_60px_-15px_rgba(20,184,166,0.22),0_0_30px_-10px_rgba(99,102,241,0.18)]"
             >
-              <div className="space-y-5">
+              {/* Subtle card-wide hover spotlight */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-teal-400/[0.06] via-transparent to-indigo-500/[0.08] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              />
+
+              <div className="relative space-y-5">
                 {/* Ambient gradient header banner matching friend's card aesthetic */}
                 <div
-                  className={`relative h-32 sm:h-36 rounded-2xl bg-gradient-to-br ${project.gradient} border border-white/10 overflow-hidden p-4 flex flex-col justify-between`}
+                  className={`relative h-32 sm:h-36 rounded-2xl bg-[#090e1a]/90 border border-white/10 group-hover:border-white/20 overflow-hidden p-4 flex flex-col justify-between transition-colors duration-300`}
                 >
-                  <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-teal-400/15 blur-2xl pointer-events-none" />
-                  <div className="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none" />
+                  {/* Dual teal + purple glowing orbs that brighten & expand on card hover */}
+                  <div className="absolute left-6 top-1/2 -translate-y-1/2 w-36 h-28 rounded-full bg-teal-400/25 blur-2xl opacity-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500 pointer-events-none" />
+                  <div className="absolute right-6 top-1/2 -translate-y-1/2 w-36 h-28 rounded-full bg-indigo-500/30 blur-2xl opacity-75 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500 pointer-events-none" />
 
                   <div className="relative flex items-center justify-between gap-2">
-                    <span className="rounded-full bg-slate-950/65 backdrop-blur-md border border-white/10 px-3 py-1 text-[11px] font-mono text-slate-200">
+                    <span className="rounded-full bg-slate-950/70 backdrop-blur-md border border-white/10 px-3 py-1 text-[11px] font-mono text-slate-200">
                       {project.category}
                     </span>
-                    <span className="rounded-full bg-teal-400/15 border border-teal-400/30 px-3 py-1 text-[11px] font-mono font-medium text-teal-200">
+                    <span className="rounded-full bg-teal-400/15 border border-teal-400/30 px-3 py-1 text-[11px] font-mono font-medium text-teal-200 group-hover:bg-teal-400/25 transition-colors">
                       {project.metricBadge}
                     </span>
                   </div>
 
-                  <div className="relative flex items-center gap-2 text-xs font-mono text-slate-300/90">
+                  <div className="relative flex items-center gap-2 text-xs font-mono text-slate-300/90 group-hover:text-white transition-colors">
                     <Cpu className="w-3.5 h-3.5 text-teal-300 shrink-0" />
                     <span className="truncate">{project.subtitle}</span>
                   </div>
@@ -120,12 +127,12 @@ export function Projects() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    className="text-left group inline-flex items-center gap-2"
+                    className="text-left inline-flex items-center gap-2 cursor-pointer"
                   >
-                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-teal-300 transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-teal-300 transition-colors duration-300">
                       {project.title}
                     </h3>
-                    <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-4 h-4 text-slate-500 group-hover:text-teal-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
                   </button>
                   <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
                     {project.description}
@@ -137,7 +144,7 @@ export function Projects() {
                   {project.stack.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-white/[0.04] border border-white/10 px-2.5 py-1 text-xs font-mono text-slate-300"
+                      className="rounded-full bg-white/[0.04] border border-white/10 group-hover:border-white/20 px-2.5 py-1 text-xs font-mono text-slate-300 transition-colors"
                     >
                       {tech}
                     </span>
@@ -151,11 +158,11 @@ export function Projects() {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <div className="relative pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setSelectedProject(project)}
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-teal-300 hover:text-teal-200 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-teal-300 hover:text-teal-200 transition-colors cursor-pointer"
                 >
                   <Layers className="w-4 h-4" />
                   View Case Study
@@ -177,7 +184,7 @@ export function Projects() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full glass-panel px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-200 hover:text-teal-300 hover:border-teal-400/40 transition-all"
+                    className="inline-flex items-center gap-1.5 rounded-full glass-panel px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-200 group-hover:border-teal-400/40 hover:text-teal-300 transition-all"
                   >
                     <Github className="w-4 h-4" />
                     GitHub
