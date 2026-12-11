@@ -32,7 +32,7 @@ export function About() {
                     src={PHOTO_CANDIDATES[photoIndex]}
                     alt={PROFILE.name}
                     onError={() => setPhotoIndex((i) => i + 1)}
-                    className="w-full h-full object-cover object-[50%_18%] brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover object-center brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="flex flex-col items-center text-center px-6">
