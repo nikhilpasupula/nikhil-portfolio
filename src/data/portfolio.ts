@@ -71,7 +71,7 @@ export const PROFILE = {
     heading: 'Curiosity turned into engineering real-world systems.',
     paragraphs: [
       "I'm a Computer Science (AI & ML) undergraduate at the Institute of Aeronautical Engineering, Hyderabad (CGPA: 8.95), driven by building systems that bridge machine learning research and production software.",
-      'From training Transformer architectures on physiological signals and flood telemetry to architecting serverless AWS Bedrock workflows and full-stack campus portals serving 900+ students, I focus on measurable accuracy, clean architecture, and reliable execution.',
+      'From training Transformer architectures on physiological signals to architecting serverless AWS Bedrock workflows and full-stack campus portals serving 900+ students, I focus on measurable accuracy, clean architecture, and reliable execution.',
       'Not just prototypes — engineered to run, tested with rigor, and built to solve real problems.',
     ],
     stats: [
@@ -112,8 +112,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'TensorFlow',
       'Keras',
       'Scikit-Learn',
-      'Temporal Fusion Transformers',
-      'CNN / BiLSTM / ViT',
+      'Transformers & Attention',
+      'CNN / BiLSTM / ResNet',
       'OpenCV',
       'Pandas & NumPy',
       'Matplotlib & Seaborn',
@@ -174,28 +174,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'floodguard-ai',
-    title: 'FloodGuard AI',
-    subtitle: 'Hybrid Temporal Forecasting & Early Warning Engine',
-    category: 'AI & ML',
-    metricBadge: '30/45/60m Horizon',
-    description:
-      'A hybrid flash-flood prediction and early warning system combining a Temporal Fusion Transformer (TFT) and Multi-Head Attention GRU with a physics-inspired risk engine, GIS geofencing, and live citizen alerting.',
-    problem:
-      'Conventional flood alerts react too late or rely on coarse thresholds without spatial impact zones or time-to-impact estimates.',
-    architecture:
-      'Data Preprocessing → Feature Engineering → Physics-Inspired Risk Engine + Temporal Fusion Transformer → Hybrid Probability & Time-to-Impact → Folium GIS Impact Zone & Citizen Alerts.',
-    highlights: [
-      'Forecasts flood probability across 30, 45, and 60-minute horizons with replay validation.',
-      'Combines PyTorch Temporal Fusion Transformer + Multi-Head Attention GRU with physics risk scoring.',
-      'Interactive Streamlit, Folium, and Plotly command dashboard with geofenced impact mapping.',
-    ],
-    stack: ['PyTorch', 'Temporal Fusion Transformer', 'Scikit-Learn', 'Pandas', 'Streamlit', 'Folium', 'Plotly'],
-    githubUrl: 'https://github.com/nikhilpasupula/FlashFloodEarlyWarning',
-    gradient: 'from-teal-500/25 via-cyan-500/10 to-indigo-500/25',
-    featured: true,
-  },
   {
     id: 'pain-recognition',
     title: 'Clinical Pain Recognition',
@@ -263,27 +241,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'transunet-segmentation',
-    title: 'TransUNet Medical Segmentation',
-    subtitle: 'CNN + Vision Transformer Biomedical Boundary Delineation',
-    category: 'AI & ML',
-    metricBadge: 'Dice & IoU Evaluated',
-    description:
-      'Implemented the hybrid TransUNet architecture in PyTorch combining convolutional feature extraction with Vision Transformer (ViT) global self-attention for 224×224 medical image segmentation.',
-    problem:
-      'Pure CNN U-Nets struggle to capture long-range global context across complex biomedical structures.',
-    architecture:
-      'Paired Medical Images & Masks (224×224) → Augmentation Pipeline → Hybrid CNN Encoder + ViT Attention Bottleneck → Skip-Connected U-Net Decoder → Dice & IoU Evaluation.',
-    highlights: [
-      'Combines local spatial precision of CNNs with global context modeling from Vision Transformers.',
-      'Evaluated pixel-level boundary delineation via Dice Coefficient, IoU, and visual mask overlays.',
-    ],
-    stack: ['PyTorch', 'Vision Transformer', 'U-Net', 'OpenCV', 'NumPy', 'Matplotlib'],
-    githubUrl: 'https://github.com/nikhilpasupula/TransUnet-Project',
-    gradient: 'from-cyan-500/25 via-sky-500/10 to-indigo-500/25',
-    featured: true,
-  },
-  {
     id: 'autonomous-inbox-executive',
     title: 'Autonomous Inbox Executive (AIE)',
     subtitle: 'Local Multi-Agent RAG Email Triage & Gmail Draft Engine',
@@ -326,7 +283,7 @@ export const EXPERIENCE_TIMELINE: TimelineItem[] = [
     description:
       'Transitioned from core programming into building deep learning models and full-stack web applications, earning NPTEL Elite ML certification (73%) while sharpening problem solving on CodeChef (500+ difficulty rating) and LeetCode.',
     highlights: [
-      'Implemented biomedical deep learning pipelines including TransUNet (PyTorch ViT + U-Net) and BioVid Physiological Pain Recognition (98.9% accuracy).',
+      'Implemented deep learning models including BioVid Physiological Pain Recognition (CNN + Transformer, 98.9% accuracy) alongside full-stack web engineering.',
       'Earned NPTEL Introduction to Machine Learning (IIT / SWAYAM, Elite) and foundational AI & web engineering certifications.',
     ],
   },
@@ -346,12 +303,12 @@ export const EXPERIENCE_TIMELINE: TimelineItem[] = [
   {
     period: '2026 – Present',
     role: 'AI/ML Systems, Cloud Architectures & Hackathons',
-    organization: 'FloodGuard AI · AirWindow · IARE Portal · HackIIITD',
+    organization: 'AirWindow · IARE Portal · Autonomous Inbox · HackIIITD',
     badge: 'Step 04 · Shipping',
     description:
-      'Architecting end-to-end AI forecasting engines, AWS serverless platforms, local multi-agent RAG workflows, and campus-wide software serving hundreds of users.',
+      'Architecting end-to-end AWS serverless platforms, local multi-agent RAG workflows, and campus-wide full-stack software serving hundreds of users.',
     highlights: [
-      'Built FloodGuard AI (Temporal Fusion Transformer), AirWindow (AWS Lambda + Bedrock + 24 pytest tests), and IARE Attendance Portal (929 students).',
+      'Built AirWindow (AWS Lambda + Bedrock + 24 pytest tests), IARE Faculty Attendance Portal (929 students), and Autonomous Inbox Executive (Local Llama 3.1 RAG).',
       "Competed in HackIIITD (ESYA'26, IIIT Delhi — Team Madhav_X) and Winter Coding Contest 6.0 (ACM VNRVJIET).",
     ],
   },
