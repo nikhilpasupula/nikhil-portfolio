@@ -2,27 +2,30 @@ import { useState } from 'react';
 import { GraduationCap, Sparkles } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
+const PHOTO_CANDIDATES = ['/profile.jpg', '/profile.jpeg', '/profile.png', '/profile.webp'];
+
 export function About() {
-  const [photoAvailable, setPhotoAvailable] = useState(true);
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const showPhoto = photoIndex < PHOTO_CANDIDATES.length;
 
   return (
     <section id="about" className="py-20 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
         <div className="grid lg:grid-cols-12 gap-10 items-center">
-          {/* Profile Visual / Monogram Card */}
+          {/* Profile Visual / Photo Card (supports profile.jpg / .jpeg / .png / .webp) */}
           <div className="lg:col-span-5">
             <div className="glass-card rounded-3xl p-4 sm:p-5 relative overflow-hidden">
               <div className="aspect-[4/4.3] rounded-2xl bg-gradient-to-br from-teal-500/20 via-slate-900 to-indigo-500/25 border border-white/10 flex flex-col items-center justify-center relative overflow-hidden">
-                {photoAvailable ? (
+                {showPhoto ? (
                   <img
-                    src="/profile.jpg"
+                    src={PHOTO_CANDIDATES[photoIndex]}
                     alt={PROFILE.name}
-                    onError={() => setPhotoAvailable(false)}
-                    className="w-full h-full object-cover"
+                    onError={() => setPhotoIndex((i) => i + 1)}
+                    className="w-full h-full object-cover object-center"
                   />
                 ) : (
                   <div className="flex flex-col items-center text-center px-6 py-8">
-                    <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-3xl bg-gradient-to-br from-teal-400/25 via-cyan-500/15 to-indigo-500/30 border border-teal-400/30 flex items-center justify-center shadow-2xl shadow-teal-500/10 mb-5">
+                    <div className="h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-gradient-to-br from-teal-400/25 via-cyan-500/15 to-indigo-500/30 border border-teal-400/35 flex items-center justify-center shadow-2xl shadow-teal-500/10 mb-5">
                       <span className="font-mono text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-r from-teal-300 to-indigo-300 bg-clip-text text-transparent">
                         NP
                       </span>

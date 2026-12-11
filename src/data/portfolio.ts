@@ -197,28 +197,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'strands-sre-guardrail',
-    title: 'Strands-SRE Guardrail',
-    subtitle: 'Blast-Radius Gatekeeper for Autonomous Cloud Ops',
-    category: 'Cloud & Agents',
-    metricBadge: '15.2x Faster · 95.5ms',
-    description:
-      'An autonomous cloud SRE agent built for the AWS Agent Experience Hackathon, pairing Amazon Bedrock with Strands Decider 2B to triage CloudWatch alerts and block hallucinated destructive AWS operations.',
-    problem:
-      'Autonomous AI agents managing cloud infrastructure risk executing ungrounded or catastrophic actions like unintended database drops or instance terminations.',
-    architecture:
-      'CloudWatch Alert → Strands Decider 2B Triage (~50ms) → Amazon Bedrock Root-Cause Reasoning → Strands Decider 2B Blast-Radius Gate (95.5ms, confidence >= 0.85) → Automated boto3 Execution or Human-in-the-Loop Slack/SNS approval.',
-    highlights: [
-      'Benchmarked at 95.50 ms decision latency vs. 1,450.40 ms for Bedrock reflection (15.2x faster).',
-      'Deterministic calibrated float gatekeeper costing $0.00 per 1,000 guardrail decisions.',
-      'Enforces strict prompt grounding and blast-radius risk classification before any boto3 execution.',
-    ],
-    stack: ['Python', 'Amazon Bedrock', 'Strands Decider 2B', 'AWS boto3', 'CloudWatch', 'SNS'],
-    githubUrl: 'https://github.com/nikhilpasupula/strands-sre-guardrail',
-    gradient: 'from-indigo-500/25 via-violet-500/10 to-teal-500/20',
-    featured: true,
-  },
-  {
     id: 'pain-recognition',
     title: 'Clinical Pain Recognition',
     subtitle: 'BioVid Physiological Signal Classification (CNN + Transformer)',
@@ -285,28 +263,6 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'omnigap-ai',
-    title: 'OmniGap AI',
-    subtitle: 'Resume Gap Analysis & Career Trajectory Intelligence Engine',
-    category: 'AI & ML',
-    metricBadge: 'NLP Skill Mapping',
-    description:
-      'An AI-powered resume gap analysis and career trajectory engine that compares candidate profiles against target role requirements, surfaces missing competencies, and maps structured upskilling roadmaps.',
-    problem:
-      'Students and job seekers struggle to see exact technical gaps between their current resume and specific industry role benchmarks.',
-    architecture:
-      'Resume & Role Ingestion → NLP Skill Extraction & Normalization → Gap Scoring Engine → Career Trajectory Readiness & Upskilling Blueprint.',
-    highlights: [
-      'Extracts structured skills, projects, and experience signals from candidate resumes.',
-      'Computes role-readiness alignment and pinpoints prioritized skill gaps.',
-      'Documented with complete system architecture, methodology flowcharts, and academic report.',
-    ],
-    stack: ['Python', 'NLP', 'Machine Learning', 'Data Analytics', 'SVG Architecture'],
-    githubUrl: 'https://github.com/nikhilpasupula/OmniGap-AI',
-    gradient: 'from-violet-500/25 via-indigo-500/10 to-teal-500/25',
-    featured: true,
-  },
-  {
     id: 'transunet-segmentation',
     title: 'TransUNet Medical Segmentation',
     subtitle: 'CNN + Vision Transformer Biomedical Boundary Delineation',
@@ -325,7 +281,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['PyTorch', 'Vision Transformer', 'U-Net', 'OpenCV', 'NumPy', 'Matplotlib'],
     githubUrl: 'https://github.com/nikhilpasupula/TransUnet-Project',
     gradient: 'from-cyan-500/25 via-sky-500/10 to-indigo-500/25',
-    featured: false,
+    featured: true,
   },
   {
     id: 'autonomous-inbox-executive',
@@ -346,77 +302,57 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['n8n', 'Ollama (Llama 3.1)', 'Nomic Embeddings', 'RAG', 'Gmail API'],
     githubUrl: 'https://github.com/nikhilpasupula/n8n-ai-agents',
     gradient: 'from-amber-500/20 via-teal-500/10 to-indigo-500/25',
-    featured: false,
-  },
-  {
-    id: 'fake-image-detector',
-    title: 'Fake Image Detection API & Web App',
-    subtitle: 'PyTorch ResNet-18 Deepfake & Manipulation Classifier',
-    category: 'Full Stack',
-    metricBadge: 'ResNet-18 + Flask API',
-    description:
-      'An end-to-end deep learning web application using a fine-tuned PyTorch ResNet-18 CNN served via a CORS-enabled Flask REST endpoint to classify authentic vs. manipulated or AI-generated images.',
-    problem:
-      'AI-generated and manipulated images spread rapidly online, requiring fast and accessible verification endpoints.',
-    architecture:
-      'Web Upload UI → Flask REST API (/predict) → OpenCV/PIL 224×224 Preprocessing → PyTorch ResNet-18 Binary Classifier → Real/Fake Prediction JSON.',
-    highlights: [
-      'Trained and evaluated with Accuracy, Precision, Recall, and ROC-AUC diagnostics.',
-      'Lightweight CPU inference via Flask REST API with instant JSON classification output.',
-    ],
-    stack: ['Python', 'PyTorch', 'ResNet-18', 'Flask', 'OpenCV', 'HTML5/CSS3'],
-    githubUrl: 'https://github.com/nikhilpasupula/fake-image-detection',
-    gradient: 'from-rose-500/20 via-indigo-500/10 to-teal-500/25',
-    featured: false,
+    featured: true,
   },
 ];
 
 export const EXPERIENCE_TIMELINE: TimelineItem[] = [
   {
-    period: 'Sep 2026',
-    role: 'Virtual Data Science with Python Apprentice Intern',
-    organization: 'YuvaIntern (Henry Harvin Education / NSDC)',
-    badge: 'Data Science',
-    description:
-      'Applied end-to-end Data Science workflows in Python covering data cleaning, hypothesis testing, EDA, statistical visualization, and predictive modeling.',
-    highlights: [
-      'Executed formal statistical inference across 117-year monsoon datasets (1901–2017) and multi-week analytical deliverables.',
-      'Credential ID: YI/2026/196926/433330.',
-    ],
-  },
-  {
-    period: '2026',
-    role: 'Machine Learning & Data Analytics Intern',
-    organization: 'ShadowFox',
-    badge: 'ML Engineering',
-    description:
-      'Engineered end-to-end predictive regression pipelines and exploratory retail analytics in Python using Pandas, StandardScaler, and Scikit-Learn.',
-    highlights: [
-      'Built Gradient Boosting (R² = 0.92) and Random Forest (R² = 0.88) pipelines with feature-importance analysis.',
-      'Analyzed 9,000+ retail transaction records to uncover category profitability and discount impact.',
-    ],
-  },
-  {
-    period: '2026',
-    role: 'Web Development Intern',
-    organization: 'SkillCraft Technology',
-    badge: 'Frontend',
-    description:
-      'Developed responsive web applications, modular UI components, and interactive DOM experiences using HTML5, CSS3, and JavaScript.',
-    highlights: [
-      'Built cross-browser responsive layouts optimized for both desktop and mobile viewports.',
-    ],
-  },
-  {
-    period: '2024 – Present',
-    role: 'B.Tech in CSE (AI & ML) — 8.95 CGPA',
+    period: '2024',
+    role: 'Programming Foundations & B.Tech (AI & ML)',
     organization: 'Institute of Aeronautical Engineering, Hyderabad',
-    badge: 'Academics & Hackathons',
+    badge: 'Step 01 · Foundations',
     description:
-      'Building core foundations in Data Structures, Algorithms, OOP, DBMS, Operating Systems, and Deep Learning while competing in national hackathons.',
+      'Started my B.Tech in Computer Science & Engineering (AI & ML) (CGPA: 8.95) after Intermediate MPC (956/1000), building strong fundamentals in Java, Python, SQL, Data Structures, and Object-Oriented Programming.',
     highlights: [
+      'Mastered core CS fundamentals: Data Structures & Algorithms, OOP, DBMS, Operating Systems, and Computer Networks.',
+    ],
+  },
+  {
+    period: '2025',
+    role: 'Deep Learning, Competitive Coding & Full-Stack Builder',
+    organization: 'Projects, NPTEL & Problem Solving',
+    badge: 'Step 02 · Building',
+    description:
+      'Transitioned from core programming into building deep learning models and full-stack web applications, earning NPTEL Elite ML certification (73%) while sharpening problem solving on CodeChef (500+ difficulty rating) and LeetCode.',
+    highlights: [
+      'Implemented biomedical deep learning pipelines including TransUNet (PyTorch ViT + U-Net) and BioVid Physiological Pain Recognition (98.9% accuracy).',
+      'Earned NPTEL Introduction to Machine Learning (IIT / SWAYAM, Elite) and foundational AI & web engineering certifications.',
+    ],
+  },
+  {
+    period: '2026',
+    role: 'Industry Internships — ML, Data Science & Web',
+    organization: 'ShadowFox · YuvaIntern (Henry Harvin / NSDC) · SkillCraft Technology',
+    badge: 'Step 03 · Internships',
+    description:
+      'Applied machine learning, statistical inference, and responsive UI engineering across three internships—delivering predictive regression models, exploratory analytics, and production web interfaces.',
+    highlights: [
+      'ShadowFox (ML & Data Analytics Intern): Engineered Gradient Boosting (R² = 0.92) and Random Forest (R² = 0.88) pipelines and analyzed 9,000+ retail records.',
+      'YuvaIntern / NSDC (Sep 2026): Executed statistical hypothesis testing and Python Data Science workflows (Cert: YI/2026/196926/433330).',
+      'SkillCraft Technology: Built responsive HTML/CSS/JavaScript web interfaces with dynamic DOM manipulation.',
+    ],
+  },
+  {
+    period: '2026 – Present',
+    role: 'AI/ML Systems, Cloud Architectures & Hackathons',
+    organization: 'FloodGuard AI · AirWindow · IARE Portal · HackIIITD',
+    badge: 'Step 04 · Shipping',
+    description:
+      'Architecting end-to-end AI forecasting engines, AWS serverless platforms, local multi-agent RAG workflows, and campus-wide software serving hundreds of users.',
+    highlights: [
+      'Built FloodGuard AI (Temporal Fusion Transformer), AirWindow (AWS Lambda + Bedrock + 24 pytest tests), and IARE Attendance Portal (929 students).',
       "Competed in HackIIITD (ESYA'26, IIIT Delhi — Team Madhav_X) and Winter Coding Contest 6.0 (ACM VNRVJIET).",
-      'Built and shipped the IARE Faculty Attendance Portal used across 8 B.Tech batches (929 students).',
     ],
   },
 ];
